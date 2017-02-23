@@ -5,8 +5,43 @@ refer to
 
 Minification Techniques
 ====
+  1. [Erasing Unnecesary Whitespace](https://github.com/contivero/hasmin/wiki/Minification-Techniques#erasing-unnecesary-whitespace)
+  2. [Removing Comments](https://github.com/contivero/hasmin/wiki/Minification-Techniques#removing-comments)
+  3. [Removing Semicolons at the End of Blocks](https://github.com/contivero/hasmin/wiki/Minification-Techniques#removing-semicolons-at-the-end-of-blocks)
+  4. [Normalizing Dimensions of Absolute Units](https://github.com/contivero/hasmin/wiki/Minification-Techniques#normalizing-dimensions-of-absolute-units)
+  5. [Removing Units from Null Dimensions](https://github.com/contivero/hasmin/wiki/Minification-Techniques#removing-units-from-null-dimensions)
+  6. [Normalizing Numbers](https://github.com/contivero/hasmin/wiki/Minification-Techniques#normalizing-numbers)
+  7. [Removing Quotation Characters](https://github.com/contivero/hasmin/wiki/Minification-Techniques#removing-quotation-characters)
+    1. [Font Families](https://github.com/contivero/hasmin/wiki/Minification-Techniques#font-families)
+    2. [Attribute Selectors](https://github.com/contivero/hasmin/wiki/Minification-Techniques#attribute-selectors)
+    3. [URL Values](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-the-older-pseudo-element)
+  8. [Using the Older Pseudo-Element Syntax](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-the-older-pseudo-element-syntax)
+  9. [Replacing 0% for 0](https://github.com/contivero/hasmin/wiki/Minification-Techniques#replacing-0-for-0)
+  10. [Minifying <color>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-color)
+  11. [Minifying \<gradient>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-gradient)
+  12. [Minifying \<position>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-position)
+  13. [Minifying \<repeat-style>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-repeat-style)
+  14. [Minifying \<timing-function>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-timing-function)
+  15. [Minifying the \<An+B> Microsyntax](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-the-anb-microsyntax)
+  16. [Minifying \<shadow>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-shadow)
+  17. [Minifying \<transform-function>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-transform-function)
+  18. [Minifying the transform property](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-the-transform-property)
+  19. [Minifying \<Bg-Size>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-bg-size)
+  20. [Using Property Traits](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-property-traits)
+  21. [Simplifying Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#simplifying-shorthands)
+    1. [TRBL Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#trbl-shorthands)
+    2. [Normal Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#normal-shorthands)
+  22. [Replacing Property Specific Synonyms](https://github.com/contivero/hasmin/wiki/Minification-Techniques#replacing-property-specific-synonyms)
+    1. [Font Weight](https://github.com/contivero/hasmin/wiki/Minification-Techniques#font-weight)
+    2. [word-spacing](https://github.com/contivero/hasmin/wiki/Minification-Techniques#word-spacing)
+    3. [vertical-align](https://github.com/contivero/hasmin/wiki/Minification-Techniques#vertical-align)
+    4. [text-shadow](https://github.com/contivero/hasmin/wiki/Minification-Techniques#text-shadow)
+    5. [transform-origin](https://github.com/contivero/hasmin/wiki/Minification-Techniques#transform-origin)
+  23. [Converting Escaped Characters to Unicode](https://github.com/contivero/hasmin/wiki/Minification-Techniques#converting-escaped-characters-to-unicode)
+  24. [The @keyframes Rule](https://github.com/contivero/hasmin/wiki/Minification-Techniques#the-keyframes-rule)
+  25. [Minifying Keyframe Selectors](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-keyframe-selectors)
 
-### Erasing unnecesary whitespace
+### Erasing Unnecesary Whitespace
 ```css
 @media screen and (min-width: 767px) {
   .icon-next {
@@ -94,7 +129,7 @@ padding:   0;
 transform: skew(0);
 ```
 
-### Normalizing Number Representations
+### Normalizing Numbers
 To normalize a number, what is done is
   1. Remove any leading zeros
   2. Remove any trailing zeros
@@ -126,8 +161,45 @@ becomes:
 ### Removing Quotation Characters
 TODO
 #### Font Families
+```css
+font-family: "Courier New", "serif";
+```
+becomes
+```css
+font-family: Courier New, "serif";
+```
+Note that the quotes from `"serif"` aren't removed because `serif` is a <generic-family> font. Unquoting `"serif"` would make user-agents interpret the value as the `serif` keyword instead of the intended homonymous font family.
 #### Attribute Selectors
+Since values in attribute selectors are either <string>s or identifiers. Thus, when a string can be represented as an identifier, we may remove the quotation marks. E.g.:
+```css
+a[href="foo"]
+a[href~='-bar']
+a[href^="http://"]
+```
+becomes:
+```css
+a[href=foo]
+a[href~=-bar]
+a[href^="http://"]
+```
+Note that quotation marks remain for the `"http://"` string, since `http://`
+is not a valid identifier, hence quotes or the appropriate escape sequences must be used.
 #### URL Values
+```css
+url("pagelogo.png")
+url('//s.ytimg.com/img/vfljun.png')
+url("fonts/BebasNeue Bold.eot")
+```
+becomes:
+```css
+url(pagelogo.png)
+url(//s.ytimg.com/img/vfljun.png)
+url("fonts/BebasNeue Bold.eot")
+```
+Quotes remain in the last `url()` because there is a space between `BebasNeue` and `Bold`.
+To remove the quotes, the space could be replaced by `%20` following URI percentage
+encodings (as specified in 2.1 of RFC 3986), or an equivalent escape sequence such as `\20`.
+
 ### Using the Older Pseudo-Element Syntax
 CSS2 prefixed both pseudo-classes and pseudo-elements with a single colon. To
 distinguish between the two, CSS2.1 changed the convention for pseudo-elements,
@@ -147,6 +219,7 @@ can be changed for their old counterparts:
 :first-letter
 ```
 ### Replacing 0% for 0
+TODO
 ### Minifying \<color>
 There are many different equivalent ways to denote colors, so we look for the
 shortest. For example, the following values:
