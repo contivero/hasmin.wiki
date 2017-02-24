@@ -1,6 +1,4 @@
-Hasmin was initially developed for a master's thesis. Although this page will
-be updated until the documentation is complete, for more in-depth details,
-refer to
+Any techniques listed here is already implemented. Their explanation or documentation might be missing though, but it will be eventually completed. If you really want to know about certain technique missing here, refer to
 [the thesis](https://bitbucket.org/contiver/thesis/raw/e5e3d23b2c4901faa085e47d7a824d2f2dd7c8ef/thesis.pdf).
 
 Minification Techniques
@@ -26,13 +24,13 @@ Minification Techniques
   16. [Minifying \<shadow>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-shadow)
   17. [Minifying \<transform-function>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-transform-function)
   18. [Minifying the transform property](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-the-transform-property)
-  19. [Minifying \<Bg-Size>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-bg-size)
+  19. [Minifying \<bg-size>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-bg-size)
   20. [Using Property Traits](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-property-traits)
   21. [Simplifying Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#simplifying-shorthands)
     1. [TRBL Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#trbl-shorthands)
     2. [Normal Shorthands](https://github.com/contivero/hasmin/wiki/Minification-Techniques#normal-shorthands)
   22. [Replacing Property Specific Synonyms](https://github.com/contivero/hasmin/wiki/Minification-Techniques#replacing-property-specific-synonyms)
-    1. [Font Weight](https://github.com/contivero/hasmin/wiki/Minification-Techniques#font-weight)
+    1. [font-weight](https://github.com/contivero/hasmin/wiki/Minification-Techniques#font-weight)
     2. [word-spacing](https://github.com/contivero/hasmin/wiki/Minification-Techniques#word-spacing)
     3. [vertical-align](https://github.com/contivero/hasmin/wiki/Minification-Techniques#vertical-align)
     4. [text-shadow](https://github.com/contivero/hasmin/wiki/Minification-Techniques#text-shadow)
@@ -164,19 +162,20 @@ TODO
 ```css
 font-family: "Courier New", "serif";
 ```
-becomes
+becomes:
 ```css
 font-family: Courier New, "serif";
 ```
-Note that the quotes from `"serif"` aren't removed because `serif` is a <generic-family> font. Unquoting `"serif"` would make user-agents interpret the value as the `serif` keyword instead of the intended homonymous font family.
+Note that the quotes from `"serif"` aren't removed because `serif` is a \<generic-family> font. Unquoting `"serif"` would make user-agents interpret the value as the `serif` keyword instead of the intended homonymous font family.
 #### Attribute Selectors
-Since values in attribute selectors are either <string>s or identifiers. Thus, when a string can be represented as an identifier, we may remove the quotation marks. E.g.:
+Values in attribute selectors are either \<string>s or identifiers.
+Thus, when a string can be represented as an identifier, the quotation marks may be removed. E.g.:
 ```css
 a[href="foo"]
 a[href~='-bar']
 a[href^="http://"]
 ```
-becomes:
+can be rewritten as:
 ```css
 a[href=foo]
 a[href~=-bar]
@@ -219,7 +218,24 @@ can be changed for their old counterparts:
 :first-letter
 ```
 ### Replacing 0% for 0
-TODO
+In several places either a \<percentage>, or another data type inhabited by `0`
+can be used (such as \<number>, or \<length>). In these cases, it is usually—though
+not always, e.g. `height` and `max-height`—possible to drop the percentage sign,
+and have it mean the same.
+```css
+@keyframes a {
+  0% { margin: 0% }
+  100% { margin: 20%}
+}
+```
+May be rewritten as:
+```css
+@keyframes a {
+  0% { margin: 0 }
+  100% { margin: 20%}
+}
+Note that only the `0%` in margin gets turned into `0`, because keyframe selectors accept only \<percentage>s (aside from `to` and `from`, which are just synonyms for `100%` and `0%`), thus replacing it would be invalid.
+```
 ### Minifying \<color>
 There are many different equivalent ways to denote colors, so we look for the
 shortest. For example, the following values:
@@ -233,7 +249,7 @@ transparent
 #ffccdd
 ```
 May be written shorter as:
-```css
+```
 violet
 violet
 #000305
