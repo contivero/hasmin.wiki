@@ -15,7 +15,7 @@ Minification Techniques
     3. [URL Values](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-the-older-pseudo-element)
   8. [Using the Older Pseudo-Element Syntax](https://github.com/contivero/hasmin/wiki/Minification-Techniques#using-the-older-pseudo-element-syntax)
   9. [Replacing 0% for 0](https://github.com/contivero/hasmin/wiki/Minification-Techniques#replacing-0-for-0)
-  10. [Minifying <color>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-color)
+  10. [Minifying \<color>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-color)
   11. [Minifying \<gradient>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-gradient)
   12. [Minifying \<position>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-position)
   13. [Minifying \<repeat-style>](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-repeat-style)
@@ -157,7 +157,7 @@ becomes:
   border-left: 5px; }
 ```
 ### Removing Quotation Characters
-TODO
+In the following cases explained below, quotations characters may be removed.
 #### Font Families
 ```css
 font-family: "Courier New", "serif";
@@ -308,6 +308,23 @@ becomes:
 :nth-child(0)
 ```
 ### Minifying \<shadow>
+This data type is used in the `box-shadow` property and defined in
+[7.3](https://drafts.csswg.org/css-backgrounds-3/#shadow) of 
+CSS Backgrounds and Borders Level 3. In it, the 3rd and 4th \<length> values
+are optional and zero by default. Thus:
+```css
+box-shadow: 3px 3px 0 3px red;
+box-shadow: red 3px 3px 3px 0;
+box-shadow: inset 2px 2px 0 0;
+box-shadow: 1px 1px 0 inset;
+```
+may be rewritten as:
+```css
+box-shadow: 3px 3px 0 3px red;
+box-shadow: red 3px 3px 3px;
+box-shadow: inset 2px 2px;
+box-shadow: 1px 1px inset;
+```
 ### Minifying \<transform-function>
 Every transform function has associated a 4x4 matrix. Hasmin finds the
 shortests equivalent function able to represent a given matrix. For example,
