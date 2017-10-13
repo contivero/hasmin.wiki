@@ -40,22 +40,4 @@ Index
   24. [The @keyframes Rule](https://github.com/contivero/hasmin/wiki/Minification-Techniques#the-keyframes-rule)
   25. [Minifying Keyframe Selectors](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-keyframe-selectors)
 ## Restructuring Techniques
-  1. [Merging `@media` rules](#merging-adjacent-media-rules)
-## Restructuring Techniques
-### Merging adjacent `@media` rules
-Adjacent `@media` rules with identical conditions, such as: 
-```css
-@media all and (min-width: 24rem) {
-  .a { font-size: 1.2rem; }
-}
-@media all and (min-width: 24rem) {
-  .b { padding-left: .25rem; padding-right: .25rem; }
-}
-```
-get merged into one:
-```css
-@media all and (min-width: 24rem) {
-  .a { font-size: 1.2rem; }
-  .b { padding-left: .25rem; padding-right: .25rem; }
-}
-```
+  1. [Merging `@media` rules](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#merging-adjacent-media-rules)
