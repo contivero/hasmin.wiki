@@ -221,9 +221,62 @@ violet
 ```
 ### Minifying \<gradient>
 #### Linear Gradient
+All the following values are equivalent.
+```css
+linear-gradient(180deg, #0000 0%, red 6%, blue 50%, aqua 50%, gold 75%, pink 100%)
+linear-gradient(#0000 0%, red 6%, blue 50%, aqua 50%, gold 75%, pink 100%)
+linear-gradient(#0000, red 6%, blue 50%, aqua 50%, gold 75%, pink)
+linear-gradient(#0000, red 6%, blue 50%, aqua 0, gold 75%, pink)
+linear-gradient(#0000, red 6%, blue 50%, aqua 0, gold, pink)
+```
+Hasmin understands this, and is able to look for the shortest representation of a `linear-gradient()`.
 #### Radial Gradient
+As with linear gradients, hasmin supports reducing radial gradients. For example, the following values:
+```css
+radial-gradient(farthest-corner ellipse at 50%,red,pink)
+radial-gradient(ellipse at center,peru,blue)
+radial-gradient(farthest-corner,lime,teal)
+radial-gradient(circle 1in,peru,pink)
+radial-gradient(circle farthest-corner,peru,pink)
+radial-gradient(ellipse 1in 1in,peru,pink)
+radial-gradient(#000 0%,#abc 50%,#fff 100%)
+```
+get reduced to:
+```css
+radial-gradient(red,pink)
+radial-gradient(peru,blue)
+radial-gradient(lime,teal)
+radial-gradient(1in,peru,pink)
+radial-gradient(circle,peru,pink)
+radial-gradient(1in 1in,peru,pink)
+radial-gradient(#000,#abc,#fff)
+```
 ### Minifying \<position>
+Examples of this are converting these:
+```
+perspective-origin: 0% 50%;
+perspective-origin: 50% 0%;
+background-origin: left 0% top 0%;
+background-origin: right 0% center;
+```
+into:
+```css
+perspective-origin: 0;
+perspective-origin: top;
+background-origin: 0 0;
+background-origin: 100%;
+```
 ### Minifying \<repeat-style>
+Whenever a \<repeat-style> value is used, such as in the `background-repeat` and `background` properties, the following conversions can be applied:
+
+| input               | output    |
+| ------------------- |:---------:|
+| no-repeat repeat    | repeat-y  |
+| repeat no-repeat    | repeat-x  |
+| no-repeat no-repeat | no-repeat |
+| repeat repeat       | repeat    |
+| space space         | space     |
+
 ### Minifying \<timing-function>
 ```css
 cubic-bezier(0.25, 0.1, 0.25, 1)
@@ -326,8 +379,36 @@ Also, since matrix multiplication isn't conmutative, skew(45deg) and scale(10)
 can't be multiplied, since that would change the original transform.
 
 ### Minifying \<filter-function>
+```css
+brightness(0%)
+contrast(100%)
+grayscale(110%)
+invert(111%)
+opacity(50%)
+sepia(.08)
+```
+gets converted into:
+```css
+brightness(0)
+contrast(1)
+grayscale(1.1)
+invert(1.11)
+opacity(.5)
+sepia(8%)
+```
 ### Minifying \<bg-size>
+```
+mask-size: 1em auto;
+background-size: auto 1em;
+```
+into:
+```css
+mask-size: 1em;
+background-size: auto 1em;
+```
+Note that `auto` can only be removed when in the second place, that's why in the example the `background-size` declaration remains the same.
 ### Using Property Traits
+Given the following:
 ```css
 .class { 
   line-height: inherit;
@@ -335,7 +416,7 @@ can't be multiplied, since that would change the original transform.
   border-collapse: separate;
 }
 ```
-becomes:
+this may be turned into:
 ```css
 .class { 
   line-height: unset;
@@ -354,22 +435,30 @@ In this particular case, these changes may be done because:
      property inherits, `unset` can't be used because that would mean
      `inherit`, not `initial`.
 
+Hasmin has information about almost every property (save some of the latest experimental ones), i.e. if it inherits, what its initial value is, etc.
 ### Simplifying Shorthands
 #### TRBL Shorthands
+TODO
 #### Normal Shorthands
+TODO
 ### Replacing Property Specific Synonyms
 #### font-weight
+TODO
 #### word-spacing
+TODO
 #### vertical-align
+TODO
 #### text-shadow
+TODO
 #### transform-origin
+TODO
 ### Converting Escaped Characters to Unicode
+TODO
 ### The @keyframes rule
 #### Minifying keyframe selectors
 Keyframe selectors are percentages, the keyword `from` (equivalent to `0%`), or
 the keyword `to` (equivalent to `100%`). Therefore, if we have something like
 this:
-
 ```css
 @keyframes slide-right {
   from {
