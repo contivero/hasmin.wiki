@@ -397,7 +397,7 @@ opacity(.5)
 sepia(8%)
 ```
 ### Minifying \<bg-size>
-```
+```css
 mask-size: 1em auto;
 background-size: auto 1em;
 ```
@@ -438,23 +438,121 @@ In this particular case, these changes may be done because:
 Hasmin has information about almost every property (save some of the latest experimental ones), i.e. if it inherits, what its initial value is, etc.
 ### Simplifying Shorthands
 #### TRBL Shorthands
-TODO
+```css
+margin: 1px auto 3px auto;
+padding: 1px 2px 1px;
+border-color: red red;
+border-width: thin thin thin thin;
+border-style: none solid none solid;
+```
+gets turned into:
+```css
+margin: 1px auto 3px;
+padding: 1px 2px;
+border-color: red;
+border-width: thin;
+border-style: none solid;
+```
 #### Normal Shorthands
-TODO
+Initial values are removed from shorthands, e.g.:
+```css
+list-style: disc url(img/x.png) inside;
+outline: thin none invert;
+text-decoration: #eee solid none;
+border-top: medium none currentColor;
+```
+becomes:
+```css
+list-style: url(img/x.png) inside;
+outline: thin;
+text-decoration: #eee;
+border-top: none;
+```
 ### Replacing Property Specific Synonyms
 #### font-weight
-TODO
+```css
+font-weight: normal;
+font: italic small-caps bold 12px/4;
+```
+becomes:
+```css
+font-weight: 400;
+font: italic small-caps 700 12px/4;
+```
 #### word-spacing
-TODO
+```css
+word-spacing: normal;
+word-spacing: initial;
+```
+becomes:
+```css
+word-spacing: 0;
+word-spacing: 0;
+```
 #### vertical-align
-TODO
+```css
+vertical-align: baseline;
+vertical-align: initial;
+vertical-align: unset;
+```
+becomes:
+```css
+vertical-align: 0;
+vertical-align: 0;
+vertical-align: 0;
+```
 #### text-shadow
-TODO
+If the third \<length> value is `0`, it may be removed, e.g.:
+```css
+text-shadow: 0 20px 0 #0f7d7d;
+```
+becomes:
+```css
+text-shadow: 0 20px #0f7d7d;
+```
 #### transform-origin
-TODO
+Hasmin understands about the different possibilities for this property, and is able to minify it. For example, these:
+```css
+transform-origin: left top;
+transform-origin: bottom center;
+transform-origin: center center;
+transform-origin: center center 1px;
+```
+become:
+```css
+transform-origin: 0 0;
+transform-origin: bottom;
+transform-origin: 50%;
+transform-origin: 50% 50% 1px;
+```
 ### Converting Escaped Characters to Unicode
-TODO
+Hasmin can convert escaped characters into their unicode equivalents, e.g.:
+```css
+content: "\7121";
+content: '\0610F';
+content: "\005473";
+```
+becomes:
+```css
+content: "無";
+content: '意';
+content: "味";
+```
+By default, this is disabled because even though it can lead to big reductions in the sizes of minified files, it tends to worsen gzip results. Of course, for some files the opposite is true, so enable at discretion. 
 ### The @keyframes rule
+```css
+@keyframes some-rule-name {
+  from { top: 0px }
+  100% { top: 250px }
+}
+```
+becomes:
+```css
+@keyframes some-rule-name {
+  0% { top: 0px }
+  to { top: 250px }
+}
+```
 #### Minifying keyframe selectors
 Keyframe selectors are percentages, the keyword `from` (equivalent to `0%`), or
 the keyword `to` (equivalent to `100%`). Therefore, if we have something like
