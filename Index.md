@@ -40,4 +40,9 @@ Index
   24. [The @keyframes Rule](https://github.com/contivero/hasmin/wiki/Minification-Techniques#the-keyframes-rule)
   25. [Minifying Keyframe Selectors](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-keyframe-selectors)
 ## Restructuring Techniques
-  1. [Merging `@media` rules](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#merging-adjacent-media-rules)
+  1. [Removing Empty Style Blocks](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-empty-style-blocks)
+  2. [Removing Duplicate Selectors in a Rule](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-duplicate-selectors-in-a-rule)
+  3. [Removing Overwritten Declarations](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-overwritten-declarations)
+  4. [Merging Longhands into Their Shorthands](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#merging-longhands-into-their-shorthands)
+  5. [Collapsing Longhands into Their Shorthand](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#collapsing-longhands-into-their-shorthand)
+  6. [Merging `@media` rules](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#merging-adjacent-media-rules)
