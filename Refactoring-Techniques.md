@@ -86,14 +86,14 @@ becomes
 When all the longhands of a shorthand are present in a rule, they may be replaced for their shorthand. For example:
 ```css
 .aRule {
-padding-top: 1q;
-padding-bottom: 3q;
-padding-left: 4q;
-padding-right: 2q;
+  padding-top: 1q;
+  padding-bottom: 3q;
+  padding-left: 4q;
+  padding-right: 2q;
 }
 ```
 can be rewritten as:
-```
+```css
 .aRule {
   padding: 1q 2q 3q 4q;
 }
