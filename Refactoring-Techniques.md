@@ -82,7 +82,7 @@ becomes
   font: bold 18px Arial, sans-serif;
 }
 ```
-#### Collapsing Longhands into their Shorthand
+### Collapsing Longhands into their Shorthand
 When all the longhands of a shorthand are present in a rule, they may be replaced for their shorthand. For example:
 ```css
 .aRule {
