@@ -1,6 +1,3 @@
-Any techniques listed here is already implemented. Their explanation or documentation might be missing though, but it will be eventually completed. If you really want to know about certain technique missing here, refer to
-[the thesis](https://bitbucket.org/contiver/thesis/raw/e5e3d23b2c4901faa085e47d7a824d2f2dd7c8ef/thesis.pdf).
-
 Index
 ====
 ### Minification Techniques
