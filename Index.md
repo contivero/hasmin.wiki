@@ -39,7 +39,7 @@ Index
   23. [Converting Escaped Characters to Unicode](https://github.com/contivero/hasmin/wiki/Minification-Techniques#converting-escaped-characters-to-unicode)
   24. [The @keyframes Rule](https://github.com/contivero/hasmin/wiki/Minification-Techniques#the-keyframes-rule)
   25. [Minifying Keyframe Selectors](https://github.com/contivero/hasmin/wiki/Minification-Techniques#minifying-keyframe-selectors)
-## Restructuring Techniques
+### Restructuring Techniques
   1. [Removing Empty Style Blocks](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-empty-style-blocks)
   2. [Removing Duplicate Selectors in a Rule](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-duplicate-selectors-in-a-rule)
   3. [Removing Overwritten Declarations](https://github.com/contivero/hasmin/wiki/Refactoring-Techniques#removing-overwritten-declarations)
