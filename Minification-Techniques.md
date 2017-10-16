@@ -540,19 +540,6 @@ content: "味";
 ```
 By default, this is disabled because even though it can lead to big reductions in the sizes of minified files, it tends to worsen gzip results. Of course, for some files the opposite is true, so enable at discretion. 
 ### The @keyframes rule
-```css
-@keyframes some-rule-name {
-  from { top: 0px }
-  100% { top: 250px }
-}
-```
-becomes:
-```css
-@keyframes some-rule-name {
-  0% { top: 0px }
-  to { top: 250px }
-}
-```
 #### Minifying keyframe selectors
 Keyframe selectors are percentages, the keyword `from` (equivalent to `0%`), or
 the keyword `to` (equivalent to `100%`). Therefore, if we have something like
