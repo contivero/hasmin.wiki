@@ -1,0 +1,5 @@
+
+. https://github.com/contivero/hasmin/wiki[Home]
+. https://github.com/contivero/hasmin/wiki/Minification-Techniques[Minification Techniques]
+. https://github.com/contivero/hasmin/wiki/Refactoring-Techniques[Refactoring Techniques]
+. https://github.com/contivero/hasmin/wiki/Improving-Compression[Improving Compression]
