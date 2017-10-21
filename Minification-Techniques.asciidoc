@@ -447,6 +447,12 @@ background-size: auto 1em;
 ```
 Note that `auto` can only be removed when in the second place, that's why in the example the `background-size` declaration remains the same.
 
+== Minifying Selectors
+
+=== Converting `>>` into `' '` (whitespace)
+
+https://drafts.csswg.org/selectors-4/#descendant-combinators[§14.1 of Selectors Level 4] introduced the `>>` combinator, which just like `' '` (whitespace), is the descendant combinator. Thus, a selector such as `h1 >> .class` gets rewritten as `h1 .class`.
+
 == Using Property Traits
 Given the following:
 ```css
