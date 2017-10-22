@@ -449,9 +449,23 @@ Note that `auto` can only be removed when in the second place, that's why in the
 
 == Minifying Selectors
 
-=== Converting `>>` into `' '` (whitespace)
+=== Replacing `>>` for `' '` (whitespace)
 
-https://drafts.csswg.org/selectors-4/#descendant-combinators[§14.1 of Selectors Level 4] introduced the `>>` combinator, which just like `' '` (whitespace), is the descendant combinator. Thus, a selector such as `h1 >> .class` gets rewritten as `h1 .class`.
+https://drafts.csswg.org/selectors-4/#descendant-combinators[§14.1 of Selectors Level 4] introduced the `>>` combinator, which just like `' '` (whitespace), represents the descendant combinator. Thus, a selector such as `h1 >> .class` may be replaced for `h1 .class`.
+
+=== Replacing Functional Pseudoclasses
+
+As per https://drafts.csswg.org/selectors-4/[Selectors Level 4], Hasmin replaces:
+
+. `:nth-of-type(1)` for `:first-of-type`
+. `:nth-last-of-type(1)` for `:last-of-type`
+. `:nth-child(1)` for `:first-child`
+. `:nth-last-child(1)` for `:first-child`
+
+=== Replacing `[class~="x"]` for `.x`
+
+If the attribute value is without quotes, or the quotes may be removed, the replacement is applied.
+Otherwise (i.e., the attribute value is not a valid class identifier), the selector is left as is.
 
 == Using Property Traits
 Given the following:
