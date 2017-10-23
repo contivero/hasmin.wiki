@@ -612,6 +612,19 @@ By default, this is disabled because even though it can lead to big reductions
 in the sizes of minified files, it tends to worsen gzip results. Of course, for
 some files the opposite is true, so enable at discretion.
 
+== Minifying the `@import` rule
+
+The `@import` rule is followed by either a <url>, or <string> (see https://www.w3.org/TR/css-cascade-4/#at-import[§2 of Cascading and Inheritance Level 4]). That means that whenever a `url()` value is found, the function notation may be removed in favor of the bare <string>, e.g.
+```css
+@import url("landscape.css");
+@import url(narrow.css);
+```
+can be rewritten as:
+```css
+@import "landscape.css";
+@import "narrow.css";
+```
+
 == The @keyframes rule
 
 === Minifying keyframe selectors
