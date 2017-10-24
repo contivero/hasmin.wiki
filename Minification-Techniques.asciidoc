@@ -625,7 +625,7 @@ can be rewritten as:
 @import "narrow.css";
 ```
 
-== The @keyframes rule
+== The `@keyframes` rule
 
 === Minifying keyframe selectors
 Keyframe selectors are percentages, the keyword `from` (equivalent to `0%`), or
@@ -655,4 +655,15 @@ becomes:
   to {
     margin-left: 200px;
   }
+```
+
+== The `@supports` rule
+
+Double negations are simplified, e.g.:
+```css
+@supports not (not (display: flex)){/* */}
+```
+is replaced for:
+```css
+@supports (display: flex){/* */}
 ```
