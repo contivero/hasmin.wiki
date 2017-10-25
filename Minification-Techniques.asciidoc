@@ -667,3 +667,21 @@ is replaced for:
 ```css
 @supports (display: flex){/* */}
 ```
+
+== The `@media` rule
+
+The `all` media type is the default one and may be omitted. Thus, the following rules are equivalent:
+```css
+@media all {/*..*/}
+@media {/*..*/}
+```
+as are these ones:
+```css
+@media all and (min-width: 500px) {/*..*/}
+@media (min-width: 500px) {/*..*/}
+```
+or these ones:
+```css
+@media (min-width:500px),all and (min-device-pixel-ratio:0){/*..*/}
+@media (min-width:500px),(min-device-pixel-ratio:0){/*..*/}
+```
