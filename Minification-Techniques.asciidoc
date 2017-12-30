@@ -447,6 +447,34 @@ background-size: auto 1em;
 ```
 Note that `auto` can only be removed when in the second place, that's why in the example the `background-size` declaration remains the same.
 
+== Minifying <border-radius>
+Something like:
+```css
+border-radius: 1px 2px 1px 2px / 1px 1px 1px 1px;
+```
+becomes:
+```css
+border-radius: 1px 2px / 1px;
+```
+
+== Minifying <basic-shape>
+Some simple examples of the four functions are:
+```css
+inset(1px 1px round 4px / 4px)
+circle(closest-side at center)
+ellipse(10px 10px at left bottom)
+polygon(nonzero, 10px 10px)
+```
+which become:
+```css
+inset(1px round 4px)
+circle()
+ellipse(10px 10px at 0 100%)
+polygon(10px 10px)
+```
+
+For some more examples, check the test suite.
+
 == Minifying Selectors
 
 === Replacing `>>` for `' '` (whitespace)
