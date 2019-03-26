@@ -278,15 +278,15 @@ Examples of this are converting these:
 ```
 perspective-origin: 0% 50%;
 perspective-origin: 50% 0%;
-background-origin: left 0% top 0%;
-background-origin: right 0% center;
+background-position: left 0% top 0%;
+background-position: right 0% center;
 ```
 into:
 ```css
 perspective-origin: 0;
 perspective-origin: top;
-background-origin: 0 0;
-background-origin: 100%;
+background-position: 0 0;
+background-position: 100%;
 ```
 
 == Minifying <repeat-style>
